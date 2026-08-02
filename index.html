@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Алии ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Marmelad&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-color: #fcf4f8;
+      --card-bg: #ffffffd9;
+      --accent-pink: #ffb7c5;
+      --accent-lavender: #e2c0ff;
+      --accent-peach: #ffd4b8;
+      --text-main: #5c4b51;
+      --text-muted: #8c7a80;
+      --shadow: 0 10px 25px rgba(230, 180, 200, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Comfortaa', cursive;
+      background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Звездный шлейф */
+    .star-sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      animation: fadeOut 1s forwards;
+      z-index: 9999;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0.3) translateY(20px); }
+    }
+
+    /* Музыкальный плеер */
+    .music-player {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      border: 1px solid #ffffff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .music-player:hover {
+      transform: scale(1.05);
+    }
+
+    .disc {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff9a9e, #fecfef);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      animation: spin 3s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Шапка сайта */
+    header {
+      text-align: center;
+      margin: 40px 0 25px;
+    }
+
+    h1 {
+      font-family: 'Marmelad', sans-serif;
+      font-size: 2.2rem;
+      color: #7b5263;
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Меню режимов */
+    .nav-menu {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      padding: 12px 20px;
+      border-radius: 20px;
+      font-family: 'Comfortaa', cursive;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      flex: 1 1 160px;
+      text-align: center;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: #ffffff;
+      border-color: var(--accent-pink);
+      transform: translateY(-3px);
+      color: #d81b60;
+    }
+
+    /* Секции контента */
+    .content-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 2px solid #ffffff;
+      border-radius: 28px;
+      padding: 30px 25px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .content-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Кнопки действия */
+    .action-btn {
+      background: linear-gradient(135deg, #ffb7c5, #ffdac1);
+      border: none;
+      padding: 14px 28px;
+      border-radius: 25px;
+      font-family: 'Comfortaa', cursive;
+      font-weight: 700;
+      color: #6a3b4c;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 183, 197, 0.4);
+      transition: all 0.2s ease;
+      margin-top: 15px;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 183, 197, 0.6);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Оформление Идеи 1 */
+    .phrase-box {
+      min-height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #4a333c;
+      margin: 20px 0;
+      padding: 15px;
+      background: #ffffff90;
+      border-radius: 18px;
+      border: 1px dashed var(--accent-pink);
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Оформление Идеи 2 */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .mood-btn {
+      background: #ffffff;
+      border: 1.5px solid #f0d5e1;
+      padding: 12px;
+      border-radius: 16px;
+      font-family: 'Comfortaa', cursive;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mood-btn:hover {
+      background: #fff5f8;
+      border-color: var(--accent-pink);
+    }
+
+    .mood-result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #ffffff90;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    /* Оформление Идеи 3 */
+    .jar-container {
+      margin: 20px 0;
+      cursor: pointer;
+    }
+
+    .jar-icon {
+      font-size: 4rem;
+      transition: transform 0.3s;
+    }
+
+    .jar-container:hover .jar-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .coupon-card {
+      background: linear-gradient(135deg, #fff0f5, #f3e5f5);
+      border: 2px dashed #e0b0ff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      display: none;
+      position: relative;
+    }
+
+    .coupon-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #6b4073;
+      margin-bottom: 8px;
+    }
+
+    .coupon-note {
+      font-size: 0.75rem;
+      color: #9c78a6;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Пасхалка */
+    .easter-egg {
+      position: fixed;
+      bottom: 15px;
+      left: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .easter-egg:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Аудио плеер (громкость установлена на тихую ~25%) -->
+  <audio id="bg-music" loop preload="auto">
+    <!-- Подставь сюда прямую ссылку на MP3 файл -->
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-player" id="music-toggle">
+    <div class="disc" id="disc">🎵</div>
+    <span style="font-size: 0.85rem; font-weight: 600;" id="music-text">Включить музыку</span>
+  </div>
+
+  <header>
+    <h1>Для Алии ✨</h1>
+    <p class="subtitle">Уютное местечко, созданное специально для тебя</p>
+  </header>
+
+  <!-- Переключатель между идеями -->
+  <div class="nav-menu">
+    <button class="nav-btn active" onclick="switchTab('tab1', this)">💖 Генератор улыбок</button>
+    <button class="nav-btn" onclick="switchTab('tab2', this)">🌸 Навигатор настроения</button>
+    <button class="nav-btn" onclick="switchTab('tab3', this)">🎟️ Баночка купонов</button>
+  </div>
+
+  <!-- ИДЕЯ 1: Генератор теплых слов -->
+  <div id="tab1" class="content-card active">
+    <h3>Нажми, чтобы улыбнуться 💖</h3>
+    <div class="phrase-box" id="phrase-display">
+      Нажми на кнопку ниже, чтобы получить порцию тепла!
+    </div>
+    <button class="action-btn" onclick="nextPhrase()">Получить лучик тепла ✨</button>
+    <div class="counter" style="margin-top: 15px;">
+      Теплых слов открыто: <span id="count">0</span>
+    </div>
+  </div>
+
+  <!-- ИДЕЯ 2: Навигатор настроения -->
+  <div id="tab2" class="content-card">
+    <h3>Как ты себя сейчас чувствуешь, Алия? 💭</h3>
+    <div class="mood-grid">
+      <button class="mood-btn" onclick="showMood('bad')">🌧️ Мне плохо</button>
+      <button class="mood-btn" onclick="showMood('bored')">🥱 Мне скучно</button>
+      <button class="mood-btn" onclick="showMood('tired')">🔋 Мало сил</button>
+      <button class="mood-btn" onclick="showMood('good')">✨ Все хорошо!</button>
+    </div>
+    <div class="mood-result" id="mood-result-box"></div>
+  </div>
+
+  <!-- ИДЕЯ 3: Баночка с купонами -->
+  <div id="tab3" class="content-card">
+    <h3>Вошебная баночка купонов 🫙</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Нажми на баночку, чтобы вытащить случайный купон!</p>
+    
+    <div class="jar-container" onclick="getCoupon()">
+      <div class="jar-icon">🫙✨</div>
+    </div>
+
+    <div class="coupon-card" id="coupon-box">
+      <div class="coupon-title" id="coupon-title">Купон</div>
+      <div id="coupon-desc" style="font-size: 0.95rem; color: #5a3d61;"></div>
+      <div class="coupon-note">📸 Заскриншоть купон и отправь мне!</div>
+    </div>
+  </div>
+
+  <!-- Пасхалка в углу -->
+  <div class="easter-egg" onclick="triggerEasterEgg()" title="Секретка!">🐱</div>
+
+  <script>
+    /* --- 1. Шлейф из звездочек --- */
+    document.addEventListener('mousemove', function(e) {
+      if (Math.random() < 0.15) {
+        const star = document.createElement('div');
+        star.className = 'star-sparkle';
+        star.innerHTML = ['✨', '⭐', '🌸', '💫'][Math.floor(Math.random() * 4)];
+        star.style.left = e.clientX + 'px';
+        star.style.top = e.clientY + 'px';
+        document.body.appendChild(star);
+        setTimeout(() => star.remove(), 1000);
+      }
+    });
+
+    /* --- 2. Музыкальный плеер --- */
+    const audio = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const disc = document.getElementById('disc');
+    const musicText = document.getElementById('music-text');
+    let isPlaying = false;
+
+    // Громкость поставлена на слабую/тихую (~25%)
+    audio.volume = 0.25;
+
+    musicToggle.addEventListener('click', () => {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          disc.classList.add('playing');
+          musicText.innerText = 'Включено ♪';
+        }).catch(() => {
+          alert("Кликни ещё раз, чтобы включить музыку!");
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        disc.classList.remove('playing');
+        musicText.innerText = 'Включить музыку';
+      }
+    });
+
+    /* --- 3. Переключение вкладок --- */
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.content-card').forEach(card => card.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* --- 4. Идея 1: Генератор фраз --- */
+    const phrases = [
+      "Алия, ты удивительный и очень светлый человек! ✨",
+      "Знаешь, мне с тобой невероятно комфортно и легко 🌸",
+      "Твоя улыбка делает любой день теплее!",
+      "Спасибо тебе за то, какая ты есть 💖",
+      "Никогда не забывай, насколько ты особенная!",
+      "Просто напоминаю: ты справляешься со всем намного лучше, чем думаешь 🌟",
+      "С тобой даже простое молчение становится уютным."
+    ];
+    let count = 0;
+
+    function nextPhrase() {
+      const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+      document.getElementById('phrase-display').innerText = randomPhrase;
+      count++;
+      document.getElementById('count').innerText = count;
+
+      confetti({
+        particleCount: 25,
+        spread: 50,
+        origin: { y: 0.7 },
+        colors: ['#ffb7c5', '#e2c0ff', '#ffd4b8']
+      });
+    }
+
+    /* --- 5. Идея 2: Навигатор настроения --- */
+    function showMood(type) {
+      const box = document.getElementById('mood-result-box');
+      box.style.display = 'block';
+
+      if (type === 'bad') {
+        box.innerHTML = "Если тебе плохо, просто <b>звони мне</b>! Я всегда рядом, выслушаю и поддержу. Ты не одна 💌";
+      } else if (type === 'bored') {
+        box.innerHTML = "Скучаешь? <b>Звони мне срочно!</b> Придумаем что-нибудь интересное или просто поговорим обо всем на свете 📱✨";
+      } else if (type === 'tired') {
+        box.innerHTML = "Завари себе вкусный теплый чай, отложи все дела и дай себе отдохнуть. Ты отлично поработала, наберись сил! 🍵🧸";
+      } else if (type === 'good') {
+        box.innerHTML = "Ура! Пусть этот день принесет еще больше классных моментов! Сохрани это прекрасное ощущение ✨☀️";
+      }
+
+      confetti({ particleCount: 15, spread: 40, origin: { y: 0.8 } });
+    }
+
+    /* --- 6. Идея 3: Купоны --- */
+    const coupons = [
+      { title: "🍦 Купон на мороженое", desc: "Действителен в реальной жизни! Выберем твоё самое любимое." },
+      { title: "🫂 Купон на обнимашки", desc: "Бесконечные и самые теплые обнимашки в любой момент." },
+      { title: "🍕 Купон на любимую вкусняшку", desc: "Обменивается на любую вкусность по твоему желанию!" },
+      { title: "🎬 Купон на вечер кино", desc: "Выбираешь любой фильм, а с меня вкусности и хорошая компания." },
+      { title: "☕ Купон на теплый напиток", desc: "Какао, кофе или вкусный чай — на твой выбор." }
+    ];
+
+    function getCoupon() {
+      const randomCoupon = coupons[Math.floor(Math.random() * coupons.length)];
+      const couponBox = document.getElementById('coupon-box');
+      
+      document.getElementById('coupon-title').innerText = randomCoupon.title;
+      document.getElementById('coupon-desc').innerText = randomCoupon.desc;
+      couponBox.style.display = 'block';
+
+      confetti({
+        particleCount: 40,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    /* --- 7. Пасхалка --- */
+    let eggClicks = 0;
+    function triggerEasterEgg() {
+      eggClicks++;
+      if (eggClicks === 3) {
+        alert("🐱 Ты нашла секретку! Знай, что кто-то очень ценит тебя и всегда рад твоей улыбке!");
+        eggClicks = 0;
+      }
+    }
+  </script>
+</body>
+  </html>
+  
